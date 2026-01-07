@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+
+    :root {
+      --accent: #00f2ff; /* Cyber Cyan */
+      --accent-dim: rgba(0, 242, 255, 0.15);
+      --bg-dark: #0a0c10;
+      --card-bg: #14171c;
+      --text-dim: #94a3b8;
+      --glass: rgba(255, 255, 255, 0.03);
+    }
+
+    body { 
+      width: 320px; 
+      font-family: 'Plus Jakarta Sans', sans-serif; 
+      background: var(--bg-dark); 
+      margin: 0;
+      padding: 12px;
+      color: white;
+    }
+
+    .glass-card { 
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 20px; 
+      border-radius: 16px; 
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    h3 { 
+      margin: 0; 
+      font-size: 14px; 
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-dim);
+      font-weight: 800;
+    }
+
+    .pulse {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    textarea { 
+      width: 100%; 
+      height: 90px; 
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px;
+      margin-bottom: 16px; 
+      border-radius: 12px; 
+      box-sizing: border-box; 
+      color: #00f2ff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    textarea:focus {
+      border-color: var(--accent);
+      background: rgba(0, 242, 255, 0.02);
+    }
+
+    .btn-stack { display: grid; gap: 8px; }
+
+    button { 
+      padding: 12px; 
+      border-radius: 10px; 
+      cursor: pointer; 
+      font-size: 12px;
+      font-weight: 700; 
+      font-family: inherit;
+      transition: 0.2s;
+      border: 1px solid transparent;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    #startBtn { 
+      background: var(--accent); 
+      color: #000; 
+    }
+
+    #startBtn:hover { 
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(0, 242, 255, 0.4);
+    }
+
+    #stopBtn { 
+      background: transparent;
+      color: #ff4747;
+      border-color: rgba(255, 71, 71, 0.3);
+    }
+
+    #stopBtn:hover { background: rgba(255, 71, 71, 0.05); }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .progress-track { 
+      width: 100%; 
+      background: rgba(255, 255, 255, 0.05); 
+      height: 4px; 
+      border-radius: 2px; 
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    #progressFill { 
+      width: 0%; 
+      height: 100%; 
+      background: linear-gradient(90deg, #00f2ff, #7000ff);
+      box-shadow: 0 0 10px #00f2ff;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); 
+    }
+
+    ::placeholder { color: rgba(255, 255, 255, 0.2); }
+  </style>
+</head>
+<body>
+  <div class="glass-card">
+    <header>
+      <img src="./images/icon32.png">
+      <h3>Data Xtract</h3>
+      <div class="pulse" id="statusPulse"></div>
+    </header>
+    
+    <textarea id="linksInput" placeholder="ENTER TARGET URLS..."></textarea>
+    
+    <div class="btn-stack">
+      <button id="startBtn">Initialize Scrape</button>
+      <button id="stopBtn">Terminate & Save</button>
+    </div>
+
+    <div class="meta">
+      <span id="status">IDLE_SYSTEM</span>
+      <span id="counter">0 / 0</span>
+    </div>
+    
+    <div class="progress-track">
+      <div id="progressFill"></div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
